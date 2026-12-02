@@ -71,7 +71,9 @@ function renderAnalytics(data){
   $("analytics-p95").textContent=Number(summary.p95_response_ms||0).toLocaleString()+" ms";
   $("analytics-fastest").textContent=Number(summary.fastest_response_ms||0).toLocaleString()+" ms";
   $("analytics-slowest").textContent=Number(summary.slowest_response_ms||0).toLocaleString()+" ms";
-  $("analytics-samples").textContent=Number(summary.response_time_sample_size||0).toLocaleString();\n  const endpoints=summary.endpoint_breakdown||{};\n  const modes=summary.mode_breakdown||{};
+  $("analytics-samples").textContent=Number(summary.response_time_sample_size||0).toLocaleString();
+  const endpoints=summary.endpoint_breakdown||{};
+  const modes=summary.mode_breakdown||{};
   $("analytics-extract-average").textContent=Number(endpoints.extract?.average_response_ms||0).toLocaleString()+" ms";
   $("analytics-download-average").textContent=Number(endpoints.download?.average_response_ms||0).toLocaleString()+" ms";
   $("analytics-audio-average").textContent=Number(modes.audio?.average_response_ms||0).toLocaleString()+" ms";
