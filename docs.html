@@ -9,7 +9,34 @@ header{position:sticky;top:0;z-index:10;background:rgba(8,7,13,.82);backdrop-fil
 @media(max-width:800px){.layout{grid-template-columns:1fr;gap:20px;padding-top:30px}.side{position:static;display:flex;gap:4px;overflow-x:auto;padding:8px}.side:before{display:none}.side a{white-space:nowrap;padding:8px 10px}.layout{padding-bottom:55px}h2{margin-top:38px}}
 @media(max-width:560px){.wrap{width:calc(100% - 30px)}.nav{height:68px}.nav-links{gap:13px;font-size:12px}.foxy-mark{width:31px;height:31px;flex-basis:31px}.brand{font-size:18px}.layout{padding-top:24px}h1{font-size:38px;letter-spacing:-1.8px}h2{font-size:22px}.card{padding:18px}.code,.result{font-size:11px;padding:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
-</style></head><body><header><div class="wrap nav"><a class="brand" href="/" aria-label="Foxy API home"><svg class="foxy-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="fox-pro" x1="7" y1="5" x2="40" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#E8C783"/><stop offset=".48" stop-color="#C69BFF"/><stop offset="1" stop-color="#8A55D8"/></linearGradient></defs><path d="M5.5 8.2 19.1 13.7 24 9.8 28.9 13.7 42.5 8.2 38.8 28.1C36.9 36.4 30.9 41.1 24 44 17.1 41.1 11.1 36.4 9.2 28.1L5.5 8.2Z" fill="none" stroke="url(#fox-pro)" stroke-width="2.6" stroke-linejoin="round"/><path d="m12.2 15.1 7.2 3.1 4.6-3.5 4.6 3.5 7.2-3.1-2.4 12.1c-1.2 5.7-4.7 9.2-9.4 11.4-4.7-2.2-8.2-5.7-9.4-11.4l-2.4-12.1Z" fill="url(#fox-pro)" opacity=".16"/><path d="m15.8 24.1 6.1 1.8-5.9 2.4m16.2-4.2-6.1 1.8 5.9 2.4" fill="none" stroke="#F4E9FF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="m20.5 33.1 3.5-2.6 3.5 2.6-3.5 3.2-3.5-3.2Z" fill="#E8C783"/></svg><span class="brand-name">FOXY<span>API</span></span></a><div class="nav-links"><a href="/dashboard.html">Dashboard</a><a href="/">Home</a></div></div></header>
+
+/* Responsive navigation + persistent theme switch */
+.site-controls{display:flex;align-items:center;gap:9px;margin-left:auto}
+.theme-toggle,.menu-toggle{width:42px;height:42px;display:inline-grid;place-items:center;border:1px solid rgba(190,155,255,.24);border-radius:13px;background:rgba(255,255,255,.045);color:var(--text,#f8f5ff);font-size:18px;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.theme-toggle:hover,.menu-toggle:hover{transform:translateY(-2px);border-color:#b58aff;background:rgba(166,108,255,.12)}
+.menu-toggle{display:none}
+.mobile-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;left:0;padding:12px;border:1px solid rgba(190,155,255,.22);border-radius:16px;background:rgba(14,10,21,.97);box-shadow:0 20px 55px #0008;backdrop-filter:blur(18px);z-index:20}
+.mobile-menu a{display:block;padding:12px 13px;border-radius:10px;color:#d7cce4;font-size:14px}
+.mobile-menu a:hover{background:rgba(166,108,255,.13);color:#fff}
+.mobile-menu.is-open{display:block}
+.nav{position:relative}
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="light"] body{background:#f5f2fa!important;color:#21182d!important}
+html[data-theme="light"] header{background:rgba(250,248,253,.9)!important;border-color:#e5dced!important}
+html[data-theme="light"] .brand-name,html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3{color:#241a31}
+html[data-theme="light"] .links,html[data-theme="light"] .nav-links,html[data-theme="light"] .back-link{color:#5d506b}
+html[data-theme="light"] .card,html[data-theme="light"] .panel,html[data-theme="light"] .side,html[data-theme="light"] .callout{background:linear-gradient(145deg,#fff,#f2edf8)!important;border-color:#e3d8ee!important;color:#261d32}
+html[data-theme="light"] .card p,html[data-theme="light"] .muted,html[data-theme="light"] .hero p,html[data-theme="light"] .section-head p{color:#6c6078!important}
+html[data-theme="light"] .terminal,html[data-theme="light"] .code,html[data-theme="light"] .term,html[data-theme="light"] .result{background:#eee8f4!important;color:#30243c!important;border-color:#ded2e9!important}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:#fff!important;color:#241a31!important;border-color:#d9cde5!important}
+html[data-theme="light"] .mobile-menu{background:rgba(255,255,255,.98);border-color:#e2d7ec}
+html[data-theme="light"] .mobile-menu a{color:#493b58}
+html[data-theme="light"] .theme-toggle,html[data-theme="light"] .menu-toggle{color:#372646;background:#fff;border-color:#dfd3e9}
+html[data-theme="light"] .footer,html[data-theme="light"] .foot{color:#756982}
+@media(max-width:760px){.menu-toggle{display:inline-grid}.site-controls{gap:7px}.theme-toggle,.menu-toggle{width:40px;height:40px}.nav>.btn.primary{display:none}.mobile-menu{right:0;left:0}.links,.nav-links{display:none!important}}
+@media(min-width:761px){.mobile-menu{display:none!important}}
+
+</style></head><body><header><div class="wrap nav"><a class="brand" href="/" aria-label="Foxy API home"><svg class="foxy-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="fox-pro" x1="7" y1="5" x2="40" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#E8C783"/><stop offset=".48" stop-color="#C69BFF"/><stop offset="1" stop-color="#8A55D8"/></linearGradient></defs><path d="M5.5 8.2 19.1 13.7 24 9.8 28.9 13.7 42.5 8.2 38.8 28.1C36.9 36.4 30.9 41.1 24 44 17.1 41.1 11.1 36.4 9.2 28.1L5.5 8.2Z" fill="none" stroke="url(#fox-pro)" stroke-width="2.6" stroke-linejoin="round"/><path d="m12.2 15.1 7.2 3.1 4.6-3.5 4.6 3.5 7.2-3.1-2.4 12.1c-1.2 5.7-4.7 9.2-9.4 11.4-4.7-2.2-8.2-5.7-9.4-11.4l-2.4-12.1Z" fill="url(#fox-pro)" opacity=".16"/><path d="m15.8 24.1 6.1 1.8-5.9 2.4m16.2-4.2-6.1 1.8 5.9 2.4" fill="none" stroke="#F4E9FF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="m20.5 33.1 3.5-2.6 3.5 2.6-3.5 3.2-3.5-3.2Z" fill="#E8C783"/></svg><span class="brand-name">FOXY<span>API</span></span></a><div class="nav-links"><a href="/dashboard.html">Dashboard</a><a href="/">Home</a></div><div class="site-controls"><button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch theme">🌙</button><button class="menu-toggle" data-menu-toggle type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button></div><nav class="mobile-menu" data-mobile-menu aria-label="Mobile navigation"><a href="/">Home</a><a href="/dashboard.html">Dashboard</a><a href="/docs.html">Documentation</a><a href="https://t.me/FoxryChat">Support</a></nav></div></header>
 <div class="wrap layout"><aside class="side"><a href="#overview">Overview</a><a href="#auth">Authentication</a><a href="#extract">Extract media</a><a href="#download">Download media</a><a href="#errors">Errors & limits</a><a href="#tester">Try it</a></aside>
 <main><div id="overview"><div class="eyebrow">Developer documentation</div><h1>Foxy API reference</h1><p class="muted">HTTP API for media extraction and server-side downloads.</p><div class="card"><b>Base URL</b><div class="code">https://api.foxry.in</div><p class="muted">Requests use JSON unless an endpoint returns a downloadable file.</p></div></div>
 <section id="auth"><h2>Authentication</h2><p>Send your API key in the <code>X-API-Key</code> header. Bearer authentication is also supported. Do not put keys in query strings or public client-side code.</p><div class="code">X-API-Key: YOUR_API_KEY
@@ -40,4 +67,20 @@ $("run").addEventListener("click",async()=>{
  }catch(error){$("status").textContent="Request failed (network/CORS).";$("result").textContent=String(error)}
  finally{$("run").disabled=false;}
 });
-</script></body></html>
+</script><script>
+(function(){
+ const root=document.documentElement,themeKey="foxy-site-theme";
+ const saved=localStorage.getItem(themeKey);
+ if(saved==="light"||saved==="dark")root.setAttribute("data-theme",saved);
+ const themeButton=document.querySelector("[data-theme-toggle]");
+ const menuButton=document.querySelector("[data-menu-toggle]");
+ const menu=document.querySelector("[data-mobile-menu]");
+ function paintTheme(){const light=root.getAttribute("data-theme")==="light";if(themeButton){themeButton.textContent=light?"☀️":"🌙";themeButton.setAttribute("aria-label",light?"Switch to dark theme":"Switch to light theme");themeButton.setAttribute("title",light?"Switch to dark theme":"Switch to light theme");}}
+ paintTheme();
+ themeButton?.addEventListener("click",()=>{const next=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",next);localStorage.setItem(themeKey,next);paintTheme();});
+ menuButton?.addEventListener("click",()=>{const open=menu.classList.toggle("is-open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");menuButton.textContent=open?"×":"☰";});
+ menu?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.classList.remove("is-open");menuButton?.setAttribute("aria-expanded","false");if(menuButton){menuButton.textContent="☰";menuButton.setAttribute("aria-label","Open navigation menu");}}));
+ document.addEventListener("click",e=>{if(menu?.classList.contains("is-open")&&!menu.contains(e.target)&&!menuButton?.contains(e.target)){menu.classList.remove("is-open");menuButton?.setAttribute("aria-expanded","false");if(menuButton)menuButton.textContent="☰";}});
+})();
+</script>
+</body></html>
