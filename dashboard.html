@@ -70,7 +70,12 @@ function renderAnalytics(data){
   $("analytics-median").textContent=Number(summary.median_response_ms||0).toLocaleString()+" ms";
   $("analytics-p95").textContent=Number(summary.p95_response_ms||0).toLocaleString()+" ms";
   $("analytics-fastest").textContent=Number(summary.fastest_response_ms||0).toLocaleString()+" ms";
-  $("analytics-slowest").textContent=Number(summary.slowest_response_ms||0).toLocaleString()+" ms";\n  $("analytics-samples").textContent=Number(summary.response_time_sample_size||0).toLocaleString();\n  const endpoints=summary.endpoint_breakdown||{};\n  const modes=summary.mode_breakdown||{};\n  $("analytics-extract-average").textContent=Number(endpoints.extract?.average_response_ms||0).toLocaleString()+" ms";\n  $("analytics-download-average").textContent=Number(endpoints.download?.average_response_ms||0).toLocaleString()+" ms";\n  $("analytics-audio-average").textContent=Number(modes.audio?.average_response_ms||0).toLocaleString()+" ms";\n  $("analytics-best-average").textContent=Number(modes.best?.average_response_ms||0).toLocaleString()+" ms";
+  $("analytics-slowest").textContent=Number(summary.slowest_response_ms||0).toLocaleString()+" ms";
+  $("analytics-samples").textContent=Number(summary.response_time_sample_size||0).toLocaleString();\n  const endpoints=summary.endpoint_breakdown||{};\n  const modes=summary.mode_breakdown||{};
+  $("analytics-extract-average").textContent=Number(endpoints.extract?.average_response_ms||0).toLocaleString()+" ms";
+  $("analytics-download-average").textContent=Number(endpoints.download?.average_response_ms||0).toLocaleString()+" ms";
+  $("analytics-audio-average").textContent=Number(modes.audio?.average_response_ms||0).toLocaleString()+" ms";
+  $("analytics-best-average").textContent=Number(modes.best?.average_response_ms||0).toLocaleString()+" ms";
   $("analytics-audio").textContent=Number(summary.audio_requests||0).toLocaleString();
   $("analytics-best").textContent=Number(summary.best_requests||0).toLocaleString();
   const daily=data.daily||[];
