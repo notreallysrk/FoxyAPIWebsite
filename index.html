@@ -137,10 +137,19 @@ body:after{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;b
 .brand:hover .foxy-mark{transform:translateY(-2px) rotate(-4deg);filter:drop-shadow(0 0 15px rgba(193,140,255,.48))}
 .brand-name{display:inline-flex;align-items:baseline}
 
+
+/* Refined brand identity */
+.brand{gap:11px;align-items:center}
+.foxy-mark{width:36px;height:36px;flex:0 0 36px;filter:drop-shadow(0 2px 9px rgba(166,108,255,.16));transition:transform .28s ease,filter .28s ease}
+.brand:hover .foxy-mark{transform:translateY(-1px);filter:drop-shadow(0 3px 13px rgba(190,151,255,.32))}
+.brand-name{font-size:20px;font-weight:850;letter-spacing:-.85px;line-height:1;color:#f8f4ff}
+.brand-name>span{margin-left:2px;color:#e8c783}
+@media(max-width:760px){.foxy-mark{width:32px;height:32px;flex-basis:32px}.brand-name{font-size:18px}}
+
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#" aria-label="Foxy API home"><svg class="foxy-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="fox-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c783"/><stop offset=".48" stop-color="#c18cff"/><stop offset="1" stop-color="#874be0"/></linearGradient></defs><path d="M7 7 20 13 24 10 28 13 41 7 38 27Q35 39 24 43 13 39 10 27Z" fill="url(#fox-gradient)"/><path d="m12 14 8 4 4-3 4 3 8-4-2 13q-2 9-10 12-8-3-10-12Z" fill="#100b19"/><path d="m17 23 5 2-5 3Zm14 0-5 2 5 3Z" fill="#f4e9ff"/><path d="m20 32 4-3 4 3-4 5Z" fill="#e8c783"/></svg><span class="brand-name">FOXY<span>API</span></span></a><nav class="links"><a href="#features">Features</a><a href="#quickstart">Quick Start</a><a href="/docs.html">Documentation</a><a href="/dashboard.html">Dashboard</a><a href="https://t.me/FoxryChat">Support</a></nav><a class="btn primary" href="https://t.me/FoxyApiBot">Open Bot ↗</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="#" aria-label="Foxy API home"><svg class="foxy-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="fox-pro" x1="7" y1="5" x2="40" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#E8C783"/><stop offset=".48" stop-color="#C69BFF"/><stop offset="1" stop-color="#8A55D8"/></linearGradient></defs><path d="M5.5 8.2 19.1 13.7 24 9.8 28.9 13.7 42.5 8.2 38.8 28.1C36.9 36.4 30.9 41.1 24 44 17.1 41.1 11.1 36.4 9.2 28.1L5.5 8.2Z" fill="none" stroke="url(#fox-pro)" stroke-width="2.6" stroke-linejoin="round"/><path d="m12.2 15.1 7.2 3.1 4.6-3.5 4.6 3.5 7.2-3.1-2.4 12.1c-1.2 5.7-4.7 9.2-9.4 11.4-4.7-2.2-8.2-5.7-9.4-11.4l-2.4-12.1Z" fill="url(#fox-pro)" opacity=".16"/><path d="m15.8 24.1 6.1 1.8-5.9 2.4m16.2-4.2-6.1 1.8 5.9 2.4" fill="none" stroke="#F4E9FF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="m20.5 33.1 3.5-2.6 3.5 2.6-3.5 3.2-3.5-3.2Z" fill="#E8C783"/></svg><span class="brand-name">FOXY<span>API</span></span></a><nav class="links"><a href="#features">Features</a><a href="#quickstart">Quick Start</a><a href="/docs.html">Documentation</a><a href="/dashboard.html">Dashboard</a><a href="https://t.me/FoxryChat">Support</a></nav><a class="btn primary" href="https://t.me/FoxyApiBot">Open Bot ↗</a></div></header>
 <main>
 <div class="wrap hero"><div class="eyebrow">✦ Media API for developers</div><h1>Build more.<br><span class="gradient">Fetch anything.</span></h1><p>A straightforward API to extract media information and download-ready files. Spend less time handling infrastructure and more time building great products.</p><div class="actions"><a class="btn primary" href="/docs.html">Explore API Docs ↗</a><a class="btn" href="#quickstart">Get Started</a></div>
 <div class="terminal"><div class="termbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span style="margin-left:8px">quick-start · request</span></div><div class="term"><span class="purple">POST</span> https://api.foxry.in/api/extract<br><span class="gold">X-API-Key:</span> YOUR_API_KEY<br><span class="gold">Content-Type:</span> application/json<br><br>{ <span class="purple">"url"</span>: "https://example.com/media" }</div></div></div>
