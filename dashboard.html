@@ -66,7 +66,11 @@ function renderAnalytics(data){
   $("analytics-total").textContent=Number(summary.total_requests||0).toLocaleString();
   $("analytics-success").textContent=Number(summary.successful_requests||0).toLocaleString();
   $("analytics-errors").textContent=Number(summary.failed_requests||0).toLocaleString();
-  $("analytics-average").textContent=Number(summary.average_response_ms||0).toLocaleString()+" ms";\n  $("analytics-median").textContent=Number(summary.median_response_ms||0).toLocaleString()+" ms";\n  $("analytics-p95").textContent=Number(summary.p95_response_ms||0).toLocaleString()+" ms";\n  $("analytics-fastest").textContent=Number(summary.fastest_response_ms||0).toLocaleString()+" ms";\n  $("analytics-slowest").textContent=Number(summary.slowest_response_ms||0).toLocaleString()+" ms";
+  $("analytics-average").textContent=Number(summary.average_response_ms||0).toLocaleString()+" ms";
+  $("analytics-median").textContent=Number(summary.median_response_ms||0).toLocaleString()+" ms";
+  $("analytics-p95").textContent=Number(summary.p95_response_ms||0).toLocaleString()+" ms";
+  $("analytics-fastest").textContent=Number(summary.fastest_response_ms||0).toLocaleString()+" ms";
+  $("analytics-slowest").textContent=Number(summary.slowest_response_ms||0).toLocaleString()+" ms";
   $("analytics-audio").textContent=Number(summary.audio_requests||0).toLocaleString();
   $("analytics-best").textContent=Number(summary.best_requests||0).toLocaleString();
   const daily=data.daily||[];
