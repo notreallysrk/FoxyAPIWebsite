@@ -98,6 +98,38 @@ section{padding:88px 0}
 }
 @media(max-width:390px){.wrap{width:calc(100% - 28px)}.hero h1{font-size:42px}.actions .btn{width:100%}}
 
+
+/* Cinematic motion pass — lightweight CSS only */
+body{isolation:isolate;overflow-x:hidden}
+body:after{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 22% 28%,rgba(122,67,190,.17),transparent 34%),radial-gradient(ellipse at 78% 48%,rgba(74,39,125,.16),transparent 37%),radial-gradient(ellipse at 55% 88%,rgba(155,93,202,.10),transparent 32%);filter:blur(28px);animation:ambient-drift 22s ease-in-out infinite alternate}
+.hero{isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
+.hero:before{width:300px;height:300px;left:-170px;top:60px;background:radial-gradient(circle,rgba(154,93,224,.17),transparent 68%);animation:orb-float 13s ease-in-out infinite}
+.hero:after{width:360px;height:360px;right:-190px;top:150px;background:radial-gradient(circle,rgba(223,183,124,.10),transparent 68%);animation:orb-float 16s ease-in-out -4s infinite reverse}
+.gradient{background-size:220% 220%;animation:gradient-flow 9s ease-in-out infinite}
+.eyebrow{animation:badge-breathe 5s ease-in-out infinite}
+.terminal{animation:terminal-float 8s ease-in-out infinite,terminal-glow 6s ease-in-out infinite}
+.card{transform:translateZ(0);will-change:transform}
+.grid .card{animation:card-arrive .75s both}
+.grid .card:nth-child(1){animation-delay:.05s}.grid .card:nth-child(2){animation-delay:.12s}.grid .card:nth-child(3){animation-delay:.19s}
+.grid .card:nth-child(4){animation-delay:.26s}.grid .card:nth-child(5){animation-delay:.33s}.grid .card:nth-child(6){animation-delay:.40s}
+.card:hover .ico{transform:translateY(-2px) rotate(-5deg);box-shadow:0 0 22px rgba(173,120,240,.2)}
+.ico{transition:transform .3s ease,box-shadow .3s ease}
+.btn.primary{background-size:180% 180%;animation:button-sheen 8s ease infinite}
+.callout{position:relative;overflow:hidden}
+.callout:after{content:"";position:absolute;top:-80%;left:-35%;width:24%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.055),transparent);animation:callout-shimmer 9s ease-in-out infinite;pointer-events:none}
+@keyframes ambient-drift{0%{transform:translate3d(-2%,0,0) scale(1)}100%{transform:translate3d(2%,-2%,0) scale(1.08)}}
+@keyframes orb-float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(24px,-30px,0) scale(1.12)}}
+@keyframes gradient-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes badge-breathe{0%,100%{box-shadow:0 0 18px rgba(133,80,197,.08)}50%{box-shadow:0 0 30px rgba(163,105,225,.2)}}
+@keyframes terminal-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes terminal-glow{0%,100%{box-shadow:0 28px 80px rgba(0,0,0,.48),0 0 28px rgba(129,74,195,.09)}50%{box-shadow:0 34px 95px rgba(0,0,0,.52),0 0 48px rgba(151,91,218,.19)}}
+@keyframes card-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes button-sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes callout-shimmer{0%,72%,100%{left:-40%;opacity:0}78%{opacity:1}92%{left:125%;opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media(max-width:760px){body:after{filter:blur(18px);opacity:.75}.hero:before{width:210px;height:210px;left:-145px}.hero:after{width:230px;height:230px;right:-145px}.terminal{animation:terminal-glow 7s ease-in-out infinite}.grid .card{animation:none}}
+
 </style>
 </head>
 <body>
