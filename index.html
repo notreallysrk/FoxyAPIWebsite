@@ -178,6 +178,110 @@ html[data-theme="light"] .footer,html[data-theme="light"] .foot{color:#756982}
 @media(max-width:760px){.menu-toggle{display:inline-grid}.site-controls{gap:7px}.theme-toggle,.menu-toggle{width:40px;height:40px}.nav>.btn.primary{display:none}.mobile-menu{right:0;left:0}.links,.nav-links{display:none!important}}
 @media(min-width:761px){.mobile-menu{display:none!important}}
 
+
+/* Light theme refinement — readable contrast and restrained lavender surfaces */
+html[data-theme="light"]{
+ color-scheme:light;
+ --bg:#f6f3fb;--panel:#ffffff;--panel2:#f0eaf8;--line:#e2d8ed;
+ --text:#241a31;--muted:#675b75;--violet:#8050c7;--gold:#a87520;
+}
+html[data-theme="light"] body{
+ background:
+  radial-gradient(ellipse 62% 34% at 50% 0%,rgba(190,155,235,.20),transparent 72%),
+  linear-gradient(180deg,#faf8fd 0%,#f4f0f9 58%,#f7f4fa 100%)!important;
+ color:#292034!important;
+}
+html[data-theme="light"] body:before{opacity:.045}
+html[data-theme="light"] body:after{opacity:.28;filter:blur(38px)}
+html[data-theme="light"] header{
+ background:rgba(255,255,255,.88)!important;
+ border-bottom-color:#e7deef!important;
+ box-shadow:0 5px 24px rgba(55,35,78,.045);
+}
+html[data-theme="light"] .brand-name,
+html[data-theme="light"] .brand-name:not(span){
+ color:#21182d!important;
+ -webkit-text-fill-color:#21182d!important;
+}
+html[data-theme="light"] .brand-name>span{
+ background:linear-gradient(100deg,#9a6bd4,#8050c7 65%,#a77bd9)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
+}
+html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,
+html[data-theme="light"] .section-head h2,html[data-theme="light"] .account-panel h2{
+ color:#251b30!important;
+}
+html[data-theme="light"] .hero p,html[data-theme="light"] .section-head p,
+html[data-theme="light"] .card p,html[data-theme="light"] .muted,
+html[data-theme="light"] .analytics-note,html[data-theme="light"] .foot{
+ color:#675b75!important;
+}
+html[data-theme="light"] .links,html[data-theme="light"] .nav-links,
+html[data-theme="light"] .back-link{color:#51445f!important}
+html[data-theme="light"] .links a:hover,html[data-theme="light"] .nav-links a:hover{color:#8150c2!important}
+html[data-theme="light"] .gradient{
+ background:linear-gradient(105deg,#4b2b69 0%,#8955c9 55%,#a46bc2 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
+}
+html[data-theme="light"] .eyebrow{
+ color:#7144a7!important;background:linear-gradient(110deg,#eee4f8,#e6daf2)!important;
+ border-color:#d9c7ec!important;box-shadow:0 5px 20px rgba(91,57,128,.06);
+}
+html[data-theme="light"] .btn.primary{
+ color:#fff!important;background:linear-gradient(115deg,#9658df,#7040b7)!important;
+ border-color:#a77bd4!important;box-shadow:0 8px 24px rgba(112,64,183,.20);
+}
+html[data-theme="light"] .btn:not(.primary){color:#342642!important;background:#fff!important;border-color:#dfd4e9!important}
+html[data-theme="light"] .card,html[data-theme="light"] .panel,
+html[data-theme="light"] .stat,html[data-theme="light"] .callout,
+html[data-theme="light"] .side,html[data-theme="light"] .dash-sidebar,
+html[data-theme="light"] .account-panel,html[data-theme="light"] .side-note{
+ background:linear-gradient(145deg,#fff 0%,#f7f3fb 100%)!important;
+ border-color:#e4d9ee!important;color:#2b2036!important;
+ box-shadow:0 12px 34px rgba(55,35,78,.055),inset 0 1px rgba(255,255,255,.9)!important;
+}
+html[data-theme="light"] .terminal,html[data-theme="light"] .code,
+html[data-theme="light"] .term,html[data-theme="light"] .result{
+ background:#f0eaf6!important;color:#30243c!important;border-color:#dfd3eb!important;
+}
+html[data-theme="light"] .termbar{color:#756582!important;border-bottom-color:#e1d7eb!important;background:#f8f5fb!important}
+html[data-theme="light"] .purple{color:#8050bd!important}
+html[data-theme="light"] .gold{color:#9a6a20!important}
+html[data-theme="light"] .detail,html[data-theme="light"] .history td{
+ background:rgba(255,255,255,.72)!important;border-color:#e8dfef!important;color:#30243c!important;
+}
+html[data-theme="light"] .detail strong,html[data-theme="light"] .stat strong{color:#2b2036!important}
+html[data-theme="light"] .detail small,html[data-theme="light"] .stat small,
+html[data-theme="light"] .chart-label,html[data-theme="light"] .legend{color:#756982!important}
+html[data-theme="light"] .side-link{color:#5b4c69!important}
+html[data-theme="light"] .side-link:hover,html[data-theme="light"] .side-link.active{
+ color:#63399a!important;background:#eee4f8!important;box-shadow:inset 2px 0 #9a69d0!important;
+}
+html[data-theme="light"] .side-caption{color:#8a7a98!important}
+html[data-theme="light"] .pill{background:#eee5f7!important;color:#70469d!important;border-color:#d9c8e9!important}
+html[data-theme="light"] .pill:not(.off){background:#e6f5ec!important;color:#24734b!important;border-color:#c8e8d4!important}
+html[data-theme="light"] .chart{border-bottom-color:#dfd4e9!important;background:linear-gradient(180deg,#a14dff0a,transparent)}
+html[data-theme="light"] .history th,html[data-theme="light"] .history td{border-bottom-color:#e9e0ef!important}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
+ background:#fff!important;color:#292034!important;border-color:#dcd1e6!important;
+}
+html[data-theme="light"] input::placeholder,html[data-theme="light"] textarea::placeholder{color:#9588a0!important}
+html[data-theme="light"] .mobile-menu{background:rgba(255,255,255,.98)!important;border-color:#e2d7ec!important}
+html[data-theme="light"] .mobile-menu a{color:#493b58!important}
+html[data-theme="light"] .theme-toggle,html[data-theme="light"] .menu-toggle{
+ color:#4c3560!important;background:#fff!important;border-color:#e0d5e9!important;
+}
+html[data-theme="light"] .footer,html[data-theme="light"] .foot{
+ color:#756982!important;border-color:#e7deed!important;background:rgba(255,255,255,.35)!important;
+}
+html[data-theme="light"] a{ text-underline-offset:3px }
+@media(max-width:760px){
+ html[data-theme="light"] .hero{padding-top:72px}
+ html[data-theme="light"] .terminal{box-shadow:0 18px 48px rgba(55,35,78,.10)!important}
+}
+
 </style>
 </head>
 <body>
