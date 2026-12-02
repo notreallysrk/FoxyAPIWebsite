@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09070f">
+<title>API Playground — Foxy API</title>
+<style>
+:root{color-scheme:dark;--bg:#09070f;--panel:#151020;--line:#302342;--text:#f7f1ff;--muted:#a99db8;--violet:#a66cff;--gold:#f3c879}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#291343 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif}a{color:#d5b5ff;text-decoration:none}.wrap{width:min(1050px,calc(100% - 36px));margin:auto}header{border-bottom:1px solid #ffffff16;background:#09070fd9}.nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:20px;font-weight:850;color:white}.brand b{color:var(--gold)}.hero{padding:55px 0 25px}.eyebrow{color:#d5b5ff;text-transform:uppercase;letter-spacing:1.4px;font-size:11px}.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.1;letter-spacing:-2px;margin:10px 0}.muted{color:var(--muted)}.panel{border:1px solid var(--line);background:linear-gradient(145deg,#171022,#100c18);border-radius:17px;padding:24px;margin:18px 0}.grid{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:14px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#0b0911;color:white;font:inherit;min-width:0}.btn{border:1px solid var(--line);background:#21172f;color:white;padding:11px 16px;border-radius:11px;cursor:pointer;font-weight:750}.btn.primary{background:linear-gradient(110deg,#9859ed,#7040c5);border-color:#a76eff}.btn:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}.status{min-height:24px;color:var(--gold);font-size:13px}.response-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.meta{display:flex;gap:9px;flex-wrap:wrap}.chip{border:1px solid #5d4278;padding:5px 10px;border-radius:99px;color:#d9bdff;font-size:12px}.result{background:#0b0911;border:1px solid var(--line);border-radius:12px;padding:17px;min-height:210px;max-height:560px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.75 ui-monospace,SFMono-Regular,monospace;color:#e0d3ef}.note{font-size:12px;color:var(--muted)}.foot{padding:30px 0;color:var(--muted);font-size:12px;text-align:center}@media(max-width:650px){.grid{grid-template-columns:1fr}.hero{padding-top:40px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">FOXY<b>API</b></a><div><a href="/dashboard.html">Dashboard</a>　<a href="/">Home</a></div></div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">Developer tools · authenticated session</div><h1>API <span style="color:#c69aff">Playground.</span></h1><p class="muted">Test Foxy API extraction directly from your dashboard. Your linked API key stays on the server and is never sent to this page.</p></div>
+<section class="panel">
+<div class="field"><label for="media-url">Media URL</label><input id="media-url" type="url" inputmode="url" placeholder="https://example.com/video" autocomplete="url"></div>
+<div class="grid"><div class="field"><label for="mode">Extraction mode</label><select id="mode"><option value="best">Best quality</option><option value="audio">Audio</option></select></div><div class="field"><label>Authentication</label><div class="chip" style="padding:12px 10px;text-align:center">Telegram session</div></div></div>
+<div class="actions"><button id="run" class="btn primary">▶ Run extraction</button><button id="clear" class="btn">Clear</button><span id="status" class="status" role="status"></span></div>
+<p class="note">Each run uses your linked API key and follows its current access, rate-limit, quota and maintenance rules. Extraction requests are recorded in your dashboard analytics.</p>
+</section>
+<section class="panel">
+<div class="response-head"><div><div class="eyebrow">Response</div><h2 style="margin:4px 0 10px">JSON output</h2></div><div class="meta"><span id="http-status" class="chip">HTTP —</span><span id="duration" class="chip">— ms</span></div><button id="copy" class="btn" disabled>Copy response</button></div>
+<pre id="result" class="result">Your API response will appear here…</pre>
+</section>
+<div class="foot">Foxy API · <a href="https://t.me/FoxryChat">Support</a></div>
+</main>
+<script>
+const API_BASE="https://api.foxry.in";
+const tokenKey="foxy_dashboard_session";
+const $=id=>document.getElementById(id);
+let latestResponse="";
+function showLoginRequired(){
+  $("status").textContent="Your dashboard session is missing or expired. Please sign in again.";
+  const link=document.createElement("a");link.href="/dashboard.html";link.textContent=" Open dashboard login";
+  $("status").appendChild(link);
+}
+if(!sessionStorage.getItem(tokenKey))showLoginRequired();
+$("run").addEventListener("click",async()=>{
+  const token=sessionStorage.getItem(tokenKey),url=$("media-url").value.trim(),mode=$("mode").value;
+  if(!token){showLoginRequired();return;}
+  if(!url){$("status").textContent="Enter a media URL first.";return;}
+  try{new URL(url);}catch(_){$("status").textContent="Enter a valid URL.";return;}
+  const button=$("run"),started=performance.now();
+  button.disabled=true;$("copy").disabled=true;$("status").textContent="Running extraction…";$("result").textContent="";$("http-status").textContent="HTTP …";$("duration").textContent="… ms";
+  try{
+    const response=await fetch(API_BASE+"/api/dashboard/playground/extract",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({url,mode})});
+    const raw=await response.text();let output=raw;
+    try{output=JSON.stringify(JSON.parse(raw),null,2)}catch(_){}
+    latestResponse=output;$("result").textContent=output;
+    $("http-status").textContent="HTTP "+response.status;
+    $("duration").textContent=Math.round(performance.now()-started)+" ms";
+    $("status").textContent=response.ok?"Request completed.":"Request returned an error.";
+    $("copy").disabled=!latestResponse;
+    if(response.status===401){sessionStorage.removeItem(tokenKey);$("status").textContent="Session expired. Please sign in again.";const link=document.createElement("a");link.href="/dashboard.html";link.textContent=" Open dashboard";$("status").appendChild(link);}
+  }catch(error){
+    latestResponse=String(error);$("result").textContent=latestResponse;$("http-status").textContent="Network error";$("duration").textContent=Math.round(performance.now()-started)+" ms";$("status").textContent="Could not reach Foxy API.";
+    $("copy").disabled=false;
+  }finally{button.disabled=false;}
+});
+$("copy").addEventListener("click",async()=>{if(!latestResponse)return;try{await navigator.clipboard.writeText(latestResponse);$("status").textContent="Response copied.";}catch(_){$("status").textContent="Clipboard access was blocked by your browser.";}});
+$("clear").addEventListener("click",()=>{$("media-url").value="";$("status").textContent="";$("result").textContent="Your API response will appear here…";$("http-status").textContent="HTTP —";$("duration").textContent="— ms";latestResponse="";$("copy").disabled=true;});
+</script>
+</body>
+</html>
